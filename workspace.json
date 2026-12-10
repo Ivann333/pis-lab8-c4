@@ -5,7 +5,7 @@
   "description" : "Модель C4 системи передавання списаного обладнання від компаній-донорів університету (ЛР № 8, Лісов І.О., ОІ-34)",
   "documentation" : { },
   "id" : 1,
-  "lastModifiedDate" : "2026-12-09T21:29:26Z",
+  "lastModifiedDate" : "2026-12-09T21:32:54Z",
   "model" : {
     "deploymentNodes" : [ {
       "containerInstances" : [ {
@@ -39,7 +39,7 @@
       "instances" : "1",
       "name" : "Пристрій користувача",
       "properties" : {
-        "structurizr.dsl.identifier" : "3d4eff16-feb8-45fd-a378-533ce2e4ac2f"
+        "structurizr.dsl.identifier" : "7f21721f-ddd3-412f-bb29-a239b9c751be"
       },
       "tags" : "Element,Deployment Node",
       "technology" : "ПК або ноутбук, веб-браузер"
@@ -150,7 +150,7 @@
           "instances" : "1",
           "name" : "Docker Engine",
           "properties" : {
-            "structurizr.dsl.identifier" : "9302866e-3c96-4297-8949-0435f7d050e0"
+            "structurizr.dsl.identifier" : "ec76d4be-9304-4023-a698-4298cb2fe52a"
           },
           "tags" : "Element,Deployment Node",
           "technology" : "Docker Engine 27, Docker Compose"
@@ -161,7 +161,7 @@
         "instances" : "1",
         "name" : "Сервер застосунків",
         "properties" : {
-          "structurizr.dsl.identifier" : "f503ed92-6d42-4aae-aa76-857038d3d2c5"
+          "structurizr.dsl.identifier" : "212ee585-4b25-455c-9407-8c74db67d48b"
         },
         "tags" : "Element,Deployment Node",
         "technology" : "Ubuntu Server 24.04 LTS"
@@ -183,7 +183,7 @@
           "instances" : "1",
           "name" : "СКБД",
           "properties" : {
-            "structurizr.dsl.identifier" : "4bc1a891-aadb-43ac-a3fc-135d35bdb3f6"
+            "structurizr.dsl.identifier" : "4cb74e2e-fbb9-4b5b-a763-1eb59c4d7e45"
           },
           "tags" : "Element,Deployment Node",
           "technology" : "MySQL 8.0 Community Server"
@@ -194,7 +194,7 @@
         "instances" : "1",
         "name" : "Сервер бази даних",
         "properties" : {
-          "structurizr.dsl.identifier" : "bb2317c8-f718-49e7-922a-a87290a9fd68"
+          "structurizr.dsl.identifier" : "759cfd64-4f4c-4e87-ac40-e5634cb4b9e6"
         },
         "tags" : "Element,Deployment Node",
         "technology" : "Ubuntu Server 24.04 LTS"
@@ -205,7 +205,7 @@
       "instances" : "1",
       "name" : "Дата-центр університету",
       "properties" : {
-        "structurizr.dsl.identifier" : "0d0c429e-9517-4474-86a8-56343ecc1714"
+        "structurizr.dsl.identifier" : "22686f33-fa9c-4c40-8043-18bf67501d11"
       },
       "tags" : "Element,Deployment Node",
       "technology" : "Мережа кампусу, міжмережевий екран"
@@ -216,7 +216,7 @@
       "instances" : "1",
       "name" : "Зовнішні сервіси",
       "properties" : {
-        "structurizr.dsl.identifier" : "98595325-ab78-49b4-930c-21eb892ac97c"
+        "structurizr.dsl.identifier" : "d4778b5b-e625-40f7-ba2d-60ac82ae1b00"
       },
       "softwareSystemInstances" : [ {
         "environment" : "Production",
@@ -524,7 +524,7 @@
             "structurizr.dsl.identifier" : "authGuard"
           },
           "relationships" : [ {
-            "description" : "Передає запит представника донора",
+            "description" : "Передає запит донора чи завідувача лабораторії",
             "destinationId" : "16",
             "id" : "61",
             "sourceId" : "15",
@@ -548,7 +548,7 @@
           "tags" : "Element,Component",
           "technology" : "NestJS Guard, Passport JWT"
         }, {
-          "description" : "REST-ресурси пропозицій партій і позицій: подання, перевірка позицій, імпорт з файлу (UC-02, UC-03)",
+          "description" : "REST-ресурси пропозицій партій, позицій і потреб лабораторій: подання, перевірка, імпорт з файлу (UC-02...UC-04)",
           "documentation" : { },
           "group" : "Шар представлення",
           "id" : "16",
@@ -557,7 +557,7 @@
             "structurizr.dsl.identifier" : "proposalCtl"
           },
           "relationships" : [ {
-            "description" : "Передає реквізити й позиції партії",
+            "description" : "Передає позиції партії й потреби",
             "destinationId" : "19",
             "id" : "64",
             "sourceId" : "16",
@@ -586,7 +586,7 @@
           "tags" : "Element,Component",
           "technology" : "NestJS Controller"
         }, {
-          "description" : "REST-ресурси входу, потреб, перевірки, актів, доставки, обліку, звітів і облікових записів (UC-01, UC-04...UC-07, UC-10...UC-16)",
+          "description" : "REST-ресурси входу, потреб, перевірки, актів, доставки, обліку, звітів і облікових записів (UC-01, UC-05...UC-07, UC-10...UC-16)",
           "documentation" : { },
           "group" : "Шар представлення",
           "id" : "18",
@@ -626,7 +626,7 @@
           "tags" : "Element,Component",
           "technology" : "NestJS Controllers"
         }, {
-          "description" : "Сценарій UC-02: реквізити компанії, перевірка позицій, створення партії з одиницями",
+          "description" : "Сценарій UC-02: перевірка позицій, створення партії з одиницями; реєстрація потреб лабораторій (UC-04)",
           "documentation" : { },
           "group" : "Шар застосунку й домену",
           "id" : "19",
@@ -635,7 +635,7 @@
             "structurizr.dsl.identifier" : "proposalMgr"
           },
           "relationships" : [ {
-            "description" : "Перевіряє серійні номери, зберігає партію",
+            "description" : "Перевіряє серійні номери, зберігає партії й потреби",
             "destinationId" : "26",
             "id" : "71",
             "sourceId" : "19",

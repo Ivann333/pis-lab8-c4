@@ -28,13 +28,13 @@ workspace "Інформаційна система залучення та ви�
 
                 group "Шар представлення" {
                     authGuard = component "Фільтр автентифікації й ролей" "Перевіряє JWT-токен і роль користувача, обмежує дані представника донора його компанією (FR-01, QR-03)" "NestJS Guard, Passport JWT"
-                    proposalCtl = component "Контролер пропозицій" "REST-ресурси пропозицій партій і позицій: подання, перевірка позицій, імпорт з файлу (UC-02, UC-03)" "NestJS Controller"
+                    proposalCtl = component "Контролер пропозицій" "REST-ресурси пропозицій партій, позицій і потреб лабораторій: подання, перевірка, імпорт з файлу (UC-02...UC-04)" "NestJS Controller"
                     decisionCtl = component "Контролер рішень" "REST-ресурси опрацювання пропозиції: дані опрацювання, рішення, коригування й затвердження розподілу (UC-08, UC-09)" "NestJS Controller"
-                    operationsCtl = component "Контролер операцій" "REST-ресурси входу, потреб, перевірки, актів, доставки, обліку, звітів і облікових записів (UC-01, UC-04...UC-07, UC-10...UC-16)" "NestJS Controllers"
+                    operationsCtl = component "Контролер операцій" "REST-ресурси входу, потреб, перевірки, актів, доставки, обліку, звітів і облікових записів (UC-01, UC-05...UC-07, UC-10...UC-16)" "NestJS Controllers"
                 }
 
                 group "Шар застосунку й домену" {
-                    proposalMgr = component "Керування пропозиціями" "Сценарій UC-02: реквізити компанії, перевірка позицій, створення партії з одиницями" "NestJS Provider, TypeScript"
+                    proposalMgr = component "Керування пропозиціями" "Сценарій UC-02: перевірка позицій, створення партії з одиницями; реєстрація потреб лабораторій (UC-04)" "NestJS Provider, TypeScript"
                     decisionMgr = component "Керування рішеннями" "Сценарій UC-08: допустимі одиниці, рішення, проєкт і затвердження розподілу, сповіщення донора" "NestJS Provider, TypeScript"
                     rankingSvc = component "Сервіс ранжування" "Ранжований перелік потреб для допустимих одиниць; замінювана стратегія оцінки (UC-09, патерн Strategy)" "NestJS Provider, TypeScript"
                     inspectionSvc = component "Сервіс технічної перевірки" "Результати діагностики, категорія придатності, вартість відновлення, статус і виведення з MDM (UC-05...UC-07)" "NestJS Provider, TypeScript"
@@ -139,17 +139,17 @@ workspace "Інформаційна система залучення та ви�
 
         // Рівень 3 - компоненти API-сервера
         web -> authGuard "Надсилає запити з JWT-токеном" "JSON/HTTPS"
-        authGuard -> proposalCtl "Передає запит представника донора" "NestJS DI"
+        authGuard -> proposalCtl "Передає запит донора чи завідувача лабораторії" "NestJS DI"
         authGuard -> decisionCtl "Передає запит координатора" "NestJS DI"
         authGuard -> operationsCtl "Передає запит відповідно до ролі" "NestJS DI"
-        proposalCtl -> proposalMgr "Передає реквізити й позиції партії" "NestJS DI"
+        proposalCtl -> proposalMgr "Передає позиції партії й потреби" "NestJS DI"
         decisionCtl -> decisionMgr "Передає рішення й коригування розподілу" "NestJS DI"
         operationsCtl -> inspectionSvc "Передає результати перевірки" "NestJS DI"
         operationsCtl -> transferSvc "Передає дії з актами, доставкою й обліком" "NestJS DI"
         operationsCtl -> reportSvc "Запитує статуси й звіти" "NestJS DI"
         operationsCtl -> accountSvc "Передає облікові дані й зміни ролей" "NestJS DI"
         decisionMgr -> rankingSvc "Запитує ранжований перелік потреб (UC-09)" "NestJS DI"
-        proposalMgr -> repos "Перевіряє серійні номери, зберігає партію" "Інтерфейс-порт, NestJS DI"
+        proposalMgr -> repos "Перевіряє серійні номери, зберігає партії й потреби" "Інтерфейс-порт, NestJS DI"
         decisionMgr -> repos "Читає партію, зберігає рішення й розподіл" "Інтерфейс-порт, NestJS DI"
         rankingSvc -> repos "Читає незадоволені потреби" "Інтерфейс-порт, NestJS DI"
         inspectionSvc -> repos "Зберігає перевірки, читає довідник вартості" "Інтерфейс-порт, NestJS DI"
