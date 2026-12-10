@@ -1,0 +1,1640 @@
+{
+  "configuration" : {
+    "scope" : "SoftwareSystem"
+  },
+  "description" : "Модель C4 системи передавання списаного обладнання від компаній-донорів університету (ЛР № 8, Лісов І.О., ОІ-34)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-09T21:29:26Z",
+  "model" : {
+    "deploymentNodes" : [ {
+      "containerInstances" : [ {
+        "containerId" : "13",
+        "environment" : "Production",
+        "id" : "84",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "webInst"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з JWT-токеном",
+          "destinationId" : "89",
+          "id" : "90",
+          "linkedRelationshipId" : "52",
+          "sourceId" : "84",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Завантажує SPA, надсилає запити до API",
+          "destinationId" : "88",
+          "id" : "107",
+          "sourceId" : "84",
+          "tags" : "Relationship",
+          "technology" : "HTTPS, порт 443"
+        } ],
+        "tags" : "Container Instance"
+      } ],
+      "description" : "Робоче місце користувача будь-якої ролі",
+      "environment" : "Production",
+      "id" : "83",
+      "instances" : "1",
+      "name" : "Пристрій користувача",
+      "properties" : {
+        "structurizr.dsl.identifier" : "3d4eff16-feb8-45fd-a378-533ce2e4ac2f"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "ПК або ноутбук, веб-браузер"
+    }, {
+      "children" : [ {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "14",
+            "environment" : "Production",
+            "id" : "89",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "apiInst"
+            },
+            "relationships" : [ {
+              "description" : "Ставить завдання інтеграцій і сповіщень",
+              "destinationId" : "92",
+              "id" : "93",
+              "linkedRelationshipId" : "54",
+              "sourceId" : "89",
+              "technology" : "Redis, BullMQ"
+            }, {
+              "description" : "Читає й записує дані та журнал аудиту",
+              "destinationId" : "97",
+              "id" : "98",
+              "linkedRelationshipId" : "53",
+              "sourceId" : "89",
+              "technology" : "SQL/TCP"
+            } ],
+            "tags" : "Container Instance"
+          }, {
+            "containerId" : "31",
+            "environment" : "Production",
+            "id" : "91",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "workerInst"
+            },
+            "relationships" : [ {
+              "description" : "Отримує завдання, планує повтори",
+              "destinationId" : "92",
+              "id" : "94",
+              "linkedRelationshipId" : "55",
+              "sourceId" : "91",
+              "technology" : "Redis, BullMQ"
+            }, {
+              "description" : "Оновлює статуси актів, відправлень і сповіщень",
+              "destinationId" : "97",
+              "id" : "99",
+              "linkedRelationshipId" : "56",
+              "sourceId" : "91",
+              "technology" : "SQL/TCP"
+            }, {
+              "description" : "Передає акти, запитує статус підписання",
+              "destinationId" : "101",
+              "id" : "102",
+              "linkedRelationshipId" : "57",
+              "sourceId" : "91",
+              "technology" : "JSON/HTTPS (REST)"
+            }, {
+              "description" : "Створює заявки, запитує статуси відправлень",
+              "destinationId" : "103",
+              "id" : "104",
+              "linkedRelationshipId" : "58",
+              "sourceId" : "91",
+              "technology" : "JSON/HTTPS (REST)"
+            }, {
+              "description" : "Надсилає листи донорам",
+              "destinationId" : "105",
+              "id" : "106",
+              "linkedRelationshipId" : "59",
+              "sourceId" : "91",
+              "technology" : "SMTP/STARTTLS"
+            } ],
+            "tags" : "Container Instance"
+          }, {
+            "containerId" : "30",
+            "environment" : "Production",
+            "id" : "92",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "queueInst"
+            },
+            "tags" : "Container Instance"
+          } ],
+          "description" : "Контейнери з політикою перезапуску й перевірками стану",
+          "environment" : "Production",
+          "id" : "87",
+          "infrastructureNodes" : [ {
+            "description" : "Завершує TLS 1.2+, роздає статичні файли SPA, маршрутизує /api",
+            "environment" : "Production",
+            "id" : "88",
+            "name" : "Зворотний проксі",
+            "properties" : {
+              "structurizr.dsl.identifier" : "proxy"
+            },
+            "relationships" : [ {
+              "description" : "Передає запити до API",
+              "destinationId" : "89",
+              "id" : "108",
+              "sourceId" : "88",
+              "tags" : "Relationship",
+              "technology" : "HTTP, порт 3000"
+            } ],
+            "tags" : "Element,Infrastructure Node",
+            "technology" : "nginx 1.26"
+          } ],
+          "instances" : "1",
+          "name" : "Docker Engine",
+          "properties" : {
+            "structurizr.dsl.identifier" : "9302866e-3c96-4297-8949-0435f7d050e0"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "Docker Engine 27, Docker Compose"
+        } ],
+        "description" : "Віртуальна машина: 4 vCPU, 8 ГБ RAM",
+        "environment" : "Production",
+        "id" : "86",
+        "instances" : "1",
+        "name" : "Сервер застосунків",
+        "properties" : {
+          "structurizr.dsl.identifier" : "f503ed92-6d42-4aae-aa76-857038d3d2c5"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS"
+      }, {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "29",
+            "environment" : "Production",
+            "id" : "97",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "dbInst"
+            },
+            "tags" : "Container Instance"
+          } ],
+          "description" : "Схема equipment_transfer (ЛР № 4)",
+          "environment" : "Production",
+          "id" : "96",
+          "instances" : "1",
+          "name" : "СКБД",
+          "properties" : {
+            "structurizr.dsl.identifier" : "4bc1a891-aadb-43ac-a3fc-135d35bdb3f6"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "MySQL 8.0 Community Server"
+        } ],
+        "description" : "Віртуальна машина: 4 vCPU, 16 ГБ RAM, щоденне резервне копіювання",
+        "environment" : "Production",
+        "id" : "95",
+        "instances" : "1",
+        "name" : "Сервер бази даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "bb2317c8-f718-49e7-922a-a87290a9fd68"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS"
+      } ],
+      "description" : "Серверна інфраструктура університету (CON-03)",
+      "environment" : "Production",
+      "id" : "85",
+      "instances" : "1",
+      "name" : "Дата-центр університету",
+      "properties" : {
+        "structurizr.dsl.identifier" : "0d0c429e-9517-4474-86a8-56343ecc1714"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "Мережа кампусу, міжмережевий екран"
+    }, {
+      "description" : "Системи поза межами університетської мережі",
+      "environment" : "Production",
+      "id" : "100",
+      "instances" : "1",
+      "name" : "Зовнішні сервіси",
+      "properties" : {
+        "structurizr.dsl.identifier" : "98595325-ab78-49b4-930c-21eb892ac97c"
+      },
+      "softwareSystemInstances" : [ {
+        "environment" : "Production",
+        "id" : "101",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "sedInst"
+        },
+        "softwareSystemId" : "9",
+        "tags" : "Software System Instance"
+      }, {
+        "environment" : "Production",
+        "id" : "103",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "deliveryInst"
+        },
+        "softwareSystemId" : "10",
+        "tags" : "Software System Instance"
+      }, {
+        "environment" : "Production",
+        "id" : "105",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "mailInst"
+        },
+        "softwareSystemId" : "11",
+        "tags" : "Software System Instance"
+      } ],
+      "tags" : "Element,Deployment Node",
+      "technology" : "Інтернет"
+    } ],
+    "people" : [ {
+      "description" : "Пропонує партії обладнання, отримує рішення і звіти (ST-01)",
+      "id" : "1",
+      "name" : "Представник донора",
+      "properties" : {
+        "structurizr.dsl.identifier" : "donor"
+      },
+      "relationships" : [ {
+        "description" : "Подає пропозиції партій, переглядає статуси та звіти про використання",
+        "destinationId" : "12",
+        "id" : "32",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Подає пропозиції, переглядає статуси й звіти",
+        "destinationId" : "13",
+        "id" : "44",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Ухвалює рішення, затверджує розподіл, оформлює акти (ST-02)",
+      "id" : "2",
+      "name" : "Координатор партнерств",
+      "properties" : {
+        "structurizr.dsl.identifier" : "coordinator"
+      },
+      "relationships" : [ {
+        "description" : "Ухвалює рішення щодо пропозицій, затверджує розподіл, оформлює акти",
+        "destinationId" : "12",
+        "id" : "33",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Опрацьовує пропозиції, оформлює акти",
+        "destinationId" : "13",
+        "id" : "45",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Реєструє потреби, підтверджує введення в експлуатацію (ST-03)",
+      "id" : "3",
+      "name" : "Завідувач лабораторії",
+      "properties" : {
+        "structurizr.dsl.identifier" : "labHead"
+      },
+      "relationships" : [ {
+        "description" : "Реєструє потреби, підтверджує введення в експлуатацію",
+        "destinationId" : "12",
+        "id" : "34",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Реєструє потреби, підтверджує введення",
+        "destinationId" : "13",
+        "id" : "46",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Перевіряє одиниці, фіксує статус MDM (ST-04)",
+      "id" : "4",
+      "name" : "Технічний експерт",
+      "properties" : {
+        "structurizr.dsl.identifier" : "expert"
+      },
+      "relationships" : [ {
+        "description" : "Фіксує результати перевірки та статус MDM",
+        "destinationId" : "12",
+        "id" : "35",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Вносить результати перевірки",
+        "destinationId" : "13",
+        "id" : "47",
+        "sourceId" : "4",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Оприбутковує обладнання, вносить інвентарні номери (ST-05)",
+      "id" : "5",
+      "name" : "Бухгалтер",
+      "properties" : {
+        "structurizr.dsl.identifier" : "accountant"
+      },
+      "relationships" : [ {
+        "description" : "Отримує пакет документів, вносить інвентарні номери",
+        "destinationId" : "12",
+        "id" : "36",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "5",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Отримує документи, вносить інвентарні номери",
+        "destinationId" : "13",
+        "id" : "48",
+        "sourceId" : "5",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Організовує доставку обладнання (ST-06)",
+      "id" : "6",
+      "name" : "Логіст",
+      "properties" : {
+        "structurizr.dsl.identifier" : "logist"
+      },
+      "relationships" : [ {
+        "description" : "Створює заявки на доставку",
+        "destinationId" : "12",
+        "id" : "37",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Вносить дані відправлень",
+        "destinationId" : "13",
+        "id" : "49",
+        "sourceId" : "6",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Контролює стан передавань (ST-07)",
+      "id" : "7",
+      "name" : "Керівництво університету",
+      "properties" : {
+        "structurizr.dsl.identifier" : "management"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає стан передавань",
+        "destinationId" : "12",
+        "id" : "38",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає стан передавань",
+        "destinationId" : "13",
+        "id" : "50",
+        "sourceId" : "7",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Керує обліковими записами й ролями",
+      "id" : "8",
+      "name" : "Адміністратор системи",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Керує обліковими записами та ролями",
+        "destinationId" : "12",
+        "id" : "39",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "8",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Керує обліковими записами",
+        "destinationId" : "13",
+        "id" : "51",
+        "sourceId" : "8",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Підписання актів приймання-передачі КЕП (DEP-02)",
+      "documentation" : { },
+      "id" : "9",
+      "name" : "СЕД із сервісом КЕП",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sed"
+      },
+      "tags" : "Element,Software System,Зовнішня система"
+    }, {
+      "description" : "Заявки на доставку та статуси відправлень (DEP-03)",
+      "documentation" : { },
+      "id" : "10",
+      "name" : "Служба доставки",
+      "properties" : {
+        "structurizr.dsl.identifier" : "delivery"
+      },
+      "tags" : "Element,Software System,Зовнішня система"
+    }, {
+      "description" : "Поштовий сервер університету",
+      "documentation" : { },
+      "id" : "11",
+      "name" : "Поштовий сервіс",
+      "properties" : {
+        "structurizr.dsl.identifier" : "mail"
+      },
+      "relationships" : [ {
+        "description" : "Доставляє рішення щодо пропозицій",
+        "destinationId" : "1",
+        "id" : "43",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "11",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,Зовнішня система"
+    }, {
+      "containers" : [ {
+        "description" : "Інтерфейс усіх ролей: форми пропозицій, перевірки, опрацювання рішень, актів, доставки, обліку та звітів",
+        "documentation" : { },
+        "id" : "13",
+        "name" : "Веб-застосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з JWT-токеном",
+          "destinationId" : "14",
+          "id" : "52",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Надсилає запити з JWT-токеном",
+          "destinationId" : "15",
+          "id" : "60",
+          "sourceId" : "13",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Браузер",
+        "technology" : "TypeScript, React (SPA)"
+      }, {
+        "components" : [ {
+          "description" : "Перевіряє JWT-токен і роль користувача, обмежує дані представника донора його компанією (FR-01, QR-03)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "15",
+          "name" : "Фільтр автентифікації й ролей",
+          "properties" : {
+            "structurizr.dsl.identifier" : "authGuard"
+          },
+          "relationships" : [ {
+            "description" : "Передає запит представника донора",
+            "destinationId" : "16",
+            "id" : "61",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          }, {
+            "description" : "Передає запит координатора",
+            "destinationId" : "17",
+            "id" : "62",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          }, {
+            "description" : "Передає запит відповідно до ролі",
+            "destinationId" : "18",
+            "id" : "63",
+            "sourceId" : "15",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Guard, Passport JWT"
+        }, {
+          "description" : "REST-ресурси пропозицій партій і позицій: подання, перевірка позицій, імпорт з файлу (UC-02, UC-03)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "16",
+          "name" : "Контролер пропозицій",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proposalCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає реквізити й позиції партії",
+            "destinationId" : "19",
+            "id" : "64",
+            "sourceId" : "16",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Controller"
+        }, {
+          "description" : "REST-ресурси опрацювання пропозиції: дані опрацювання, рішення, коригування й затвердження розподілу (UC-08, UC-09)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "17",
+          "name" : "Контролер рішень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "decisionCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає рішення й коригування розподілу",
+            "destinationId" : "20",
+            "id" : "65",
+            "sourceId" : "17",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Controller"
+        }, {
+          "description" : "REST-ресурси входу, потреб, перевірки, актів, доставки, обліку, звітів і облікових записів (UC-01, UC-04...UC-07, UC-10...UC-16)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "18",
+          "name" : "Контролер операцій",
+          "properties" : {
+            "structurizr.dsl.identifier" : "operationsCtl"
+          },
+          "relationships" : [ {
+            "description" : "Передає результати перевірки",
+            "destinationId" : "22",
+            "id" : "66",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          }, {
+            "description" : "Передає дії з актами, доставкою й обліком",
+            "destinationId" : "23",
+            "id" : "67",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          }, {
+            "description" : "Запитує статуси й звіти",
+            "destinationId" : "24",
+            "id" : "68",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          }, {
+            "description" : "Передає облікові дані й зміни ролей",
+            "destinationId" : "25",
+            "id" : "69",
+            "sourceId" : "18",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Controllers"
+        }, {
+          "description" : "Сценарій UC-02: реквізити компанії, перевірка позицій, створення партії з одиницями",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "19",
+          "name" : "Керування пропозиціями",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proposalMgr"
+          },
+          "relationships" : [ {
+            "description" : "Перевіряє серійні номери, зберігає партію",
+            "destinationId" : "26",
+            "id" : "71",
+            "sourceId" : "19",
+            "tags" : "Relationship",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Provider, TypeScript"
+        }, {
+          "description" : "Сценарій UC-08: допустимі одиниці, рішення, проєкт і затвердження розподілу, сповіщення донора",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "20",
+          "name" : "Керування рішеннями",
+          "properties" : {
+            "structurizr.dsl.identifier" : "decisionMgr"
+          },
+          "relationships" : [ {
+            "description" : "Запитує ранжований перелік потреб (UC-09)",
+            "destinationId" : "21",
+            "id" : "70",
+            "sourceId" : "20",
+            "tags" : "Relationship",
+            "technology" : "NestJS DI"
+          }, {
+            "description" : "Читає партію, зберігає рішення й розподіл",
+            "destinationId" : "26",
+            "id" : "72",
+            "sourceId" : "20",
+            "tags" : "Relationship",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          }, {
+            "description" : "Передає рішення для сповіщення донора",
+            "destinationId" : "27",
+            "id" : "78",
+            "sourceId" : "20",
+            "tags" : "Relationship,Асинхронний",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Provider, TypeScript"
+        }, {
+          "description" : "Ранжований перелік потреб для допустимих одиниць; замінювана стратегія оцінки (UC-09, патерн Strategy)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "21",
+          "name" : "Сервіс ранжування",
+          "properties" : {
+            "structurizr.dsl.identifier" : "rankingSvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає незадоволені потреби",
+            "destinationId" : "26",
+            "id" : "73",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Provider, TypeScript"
+        }, {
+          "description" : "Результати діагностики, категорія придатності, вартість відновлення, статус і виведення з MDM (UC-05...UC-07)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "22",
+          "name" : "Сервіс технічної перевірки",
+          "properties" : {
+            "structurizr.dsl.identifier" : "inspectionSvc"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає перевірки, читає довідник вартості",
+            "destinationId" : "26",
+            "id" : "74",
+            "sourceId" : "22",
+            "tags" : "Relationship",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Provider, TypeScript"
+        }, {
+          "description" : "Акт приймання-передачі, пакет документів, заявки на доставку, оприбуткування й введення в експлуатацію (UC-10...UC-13)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "23",
+          "name" : "Сервіс передавання й доставки",
+          "properties" : {
+            "structurizr.dsl.identifier" : "transferSvc"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає акти, відправлення, інвентарні номери",
+            "destinationId" : "26",
+            "id" : "75",
+            "sourceId" : "23",
+            "tags" : "Relationship",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          }, {
+            "description" : "Передає акт на підписання, заявку на доставку",
+            "destinationId" : "28",
+            "id" : "79",
+            "sourceId" : "23",
+            "tags" : "Relationship,Асинхронний",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Provider, TypeScript"
+        }, {
+          "description" : "Статуси партій і одиниць, квартальний звіт про використання для донора (UC-14, UC-15)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "24",
+          "name" : "Сервіс статусів і звітності",
+          "properties" : {
+            "structurizr.dsl.identifier" : "reportSvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає статуси та дані використання",
+            "destinationId" : "26",
+            "id" : "76",
+            "sourceId" : "24",
+            "tags" : "Relationship",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Provider, TypeScript"
+        }, {
+          "description" : "Вхід, видача JWT-токенів, облікові записи та ролі (UC-01, UC-16)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "25",
+          "name" : "Сервіс облікових записів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "accountSvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає й зберігає облікові записи",
+            "destinationId" : "26",
+            "id" : "77",
+            "sourceId" : "25",
+            "tags" : "Relationship",
+            "technology" : "Інтерфейс-порт, NestJS DI"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "NestJS Provider, bcrypt"
+        }, {
+          "description" : "Реалізують ІРепозиторійПартій, ІРепозиторійРішень, ІРепозиторійПотреб і репозиторії решти модулів; записують журнал аудиту в одній транзакції (патерн Repository, QR-04)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "26",
+          "name" : "Репозиторії MySQL",
+          "properties" : {
+            "structurizr.dsl.identifier" : "repos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані та журнал аудиту",
+            "destinationId" : "29",
+            "id" : "80",
+            "sourceId" : "26",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "TypeORM, mysql2"
+        }, {
+          "description" : "Реалізує ІСповіщенняДонора: ставить у чергу завдання надіслати лист донору (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "27",
+          "name" : "Адаптер сповіщень",
+          "properties" : {
+            "structurizr.dsl.identifier" : "notifyAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Ставить завдання «надіслати лист»",
+            "destinationId" : "30",
+            "id" : "81",
+            "sourceId" : "27",
+            "tags" : "Relationship,Асинхронний",
+            "technology" : "Redis, BullMQ"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "BullMQ (producer)"
+        }, {
+          "description" : "Реалізує ІПідписанняАктів та ІДоставка: ставить у чергу завдання для СЕД і служби доставки (патерн Adapter, QR-09)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "28",
+          "name" : "Адаптер інтеграцій",
+          "properties" : {
+            "structurizr.dsl.identifier" : "integrationAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Ставить завдання для СЕД і служби доставки",
+            "destinationId" : "30",
+            "id" : "82",
+            "sourceId" : "28",
+            "tags" : "Relationship,Асинхронний",
+            "technology" : "Redis, BullMQ"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "BullMQ (producer)"
+        } ],
+        "description" : "Логіка прецедентів UC-01...UC-16, автентифікація й авторизація запитів, журнал аудиту; модульний моноліт",
+        "documentation" : { },
+        "id" : "14",
+        "name" : "API-сервер",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Читає й записує дані та журнал аудиту",
+          "destinationId" : "29",
+          "id" : "53",
+          "sourceId" : "14",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Ставить завдання інтеграцій і сповіщень",
+          "destinationId" : "30",
+          "id" : "54",
+          "sourceId" : "14",
+          "tags" : "Relationship,Асинхронний",
+          "technology" : "Redis, BullMQ"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript, Node.js 22, NestJS"
+      }, {
+        "description" : "17 таблиць ЛР № 4: користувачі й ролі, партії й одиниці, перевірки, потреби, рішення й розподіл, акти, відправлення, журнал аудиту",
+        "documentation" : { },
+        "id" : "29",
+        "name" : "База даних equipment_transfer",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,База даних",
+        "technology" : "MySQL 8.0, InnoDB"
+      }, {
+        "description" : "Завдання інтеграцій і сповіщень, що очікують виконання або повтору",
+        "documentation" : { },
+        "id" : "30",
+        "name" : "Черга завдань",
+        "properties" : {
+          "structurizr.dsl.identifier" : "queue"
+        },
+        "tags" : "Element,Container,Черга",
+        "technology" : "Redis 7, BullMQ"
+      }, {
+        "description" : "Виконує завдання з черги: передає акти до СЕД, створює заявки на доставку, надсилає листи; повторює невдалі запити, опитує статуси",
+        "documentation" : { },
+        "id" : "31",
+        "name" : "Обробник інтеграцій",
+        "properties" : {
+          "structurizr.dsl.identifier" : "worker"
+        },
+        "relationships" : [ {
+          "description" : "Отримує завдання, планує повтори",
+          "destinationId" : "30",
+          "id" : "55",
+          "sourceId" : "31",
+          "tags" : "Relationship,Асинхронний",
+          "technology" : "Redis, BullMQ"
+        }, {
+          "description" : "Оновлює статуси актів, відправлень і сповіщень",
+          "destinationId" : "29",
+          "id" : "56",
+          "sourceId" : "31",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Передає акти, запитує статус підписання",
+          "destinationId" : "9",
+          "id" : "57",
+          "sourceId" : "31",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS (REST)"
+        }, {
+          "description" : "Створює заявки, запитує статуси відправлень",
+          "destinationId" : "10",
+          "id" : "58",
+          "sourceId" : "31",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS (REST)"
+        }, {
+          "description" : "Надсилає листи донорам",
+          "destinationId" : "11",
+          "id" : "59",
+          "sourceId" : "31",
+          "tags" : "Relationship",
+          "technology" : "SMTP/STARTTLS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "TypeScript, Node.js 22, NestJS (фоновий процес)"
+      } ],
+      "description" : "Пропозиції й потреби, технічна перевірка, розподіл, акти, доставка, облік і звіти донору",
+      "documentation" : {
+        "decisions" : [ {
+          "content" : "# 1. Архітектурний стиль: клієнт-сервер із модульним монолітом\n\nDate: 2026-12-09\n\n## Status\n\nAccepted\n\n## Context\n\nОдин домен (передавання обладнання від донора до лабораторій), невелика команда, розгортання на серверах університету. Затвердження розподілу має в одній транзакції змінювати статуси одиниць і додавати записи до незмінного журналу аудиту (QR-04); розподіл одиниці без підтвердженого виведення з MDM має блокуватися (CON-04, FR-20); інтерфейс потрібен восьми ролям із різними правами (FR-01, QR-03).\n\n## Decision\n\nСтиль «клієнт-сервер»: односторінковий веб-застосунок у браузері та один серверний контейнер «API-сервер» – модульний моноліт NestJS, поділений на модулі за групами прецедентів (пропозиції, технічна перевірка, рішення й розподіл, передавання й доставка, облік і звітність, облікові записи), з однією базою даних MySQL. Взаємодію із зовнішніми системами винесено в окремий фоновий процес (ADR-0002).\n\n## Consequences\n\nВимоги QR-04 і CON-04 забезпечуються однією локальною транзакцією; одне розгортання, один журнал і один процес моніторингу. Масштабується лише весь API-сервер. Межі модулів NestJS і шари (ADR-0003) дозволяють за потреби виокремити модуль в окремий сервіс.\n\nРозглянуті альтернативи: мікросервіси (окремі сервіси партій, перевірок, розподілу, документів з власними БД) – відхилено: затвердження розподілу вимагало б розподіленої транзакції або саги, а жодна вимога QR/CON не потребує незалежного масштабування чи розгортання частин; серверний MVC із генерацією сторінок – відхилено: окремий REST API простіше тестувати й використати для інтеграцій.\n",
+          "date" : "2026-12-09T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "1",
+          "status" : "Accepted",
+          "title" : "Архітектурний стиль: клієнт-сервер із модульним монолітом"
+        }, {
+          "content" : "# 2. Асинхронна інтеграція із зовнішніми системами через чергу завдань\n\nDate: 2026-12-09\n\n## Status\n\nAccepted\n\n## Context\n\nСистема передає акти до СЕД (FR-15), створює заявки в службі доставки (FR-10) і надсилає донору рішення щодо пропозиції (UC-08, ЛР № 7). У разі недоступності СЕД або логістичного сервісу неуспішні запити потрібно зберігати й повторювати не рідше ніж кожні 15 хвилин протягом 24 годин без втрати даних (QR-09, виняток 4a UC-10); обмін – через REST API у форматі JSON (QR-06). Збій зовнішньої системи не повинен блокувати роботу координатора.\n\n## Decision\n\nАдаптери API-сервера ставлять завдання в чергу BullMQ на Redis 7 (з журналом AOF). Окремий контейнер «Обробник інтеграцій» (NestJS, фоновий процес) виконує завдання: передає акти до СЕД, створює заявки на доставку, надсилає листи через поштовий сервіс, повторює невдалі спроби з інтервалом 15 хвилин протягом 24 годин, періодично опитує статуси підписання й відправлень і записує результати до бази даних.\n\n## Consequences\n\nДодаються два контейнери (черга, обробник); статуси оновлюються із затримкою; потрібен моніторинг довжини черги й завдань, що вичерпали спроби. Ризик втрати завдання між фіксацією транзакції та записом до черги прийнято: завдання з’являється лише після успішного збереження, а завдання, що не було поставлене, обробник виявляє за статусами formed/created під час опитування.\n\nРозглянуті альтернативи: синхронні виклики СЕД і служби доставки в межах запиту – відхилено через блокування користувача й неможливість виконати QR-09; таблиця вихідних повідомлень (Outbox) у MySQL з періодичним опитуванням – прийнятна, але потребує нової таблиці, якої немає в схемі ЛР № 4, і власної реалізації повторів.\n",
+          "date" : "2026-12-09T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "2",
+          "status" : "Accepted",
+          "title" : "Асинхронна інтеграція із зовнішніми системами через чергу завдань"
+        }, {
+          "content" : "# 3. Шари з портами й адаптерами всередині API-сервера\n\nDate: 2026-12-09\n\n## Status\n\nAccepted\n\n## Context\n\nЛР № 7 запровадила патерни Repository, Strategy та Adapter: класи керування залежать лише від інтерфейсів ІРепозиторійПартій, ІРепозиторійРішень, ІРепозиторійПотреб, ІСповіщенняДонора, ІСтратегіяРанжування. Вагові коефіцієнти зіставлення мають змінюватися без зміни коду (QR-10), а записи журналу аудиту – створюватися в тій самій транзакції, що й зміна даних (QR-04).\n\n## Decision\n\nТри шари: представлення (фільтр автентифікації й ролей, контролери NestJS) → застосунок і домен (класи керування, сервіси, доменні класи, інтерфейси-порти) ← інфраструктура (репозиторії TypeORM для MySQL, адаптери сповіщень та інтеграцій реалізують порти). Порти реєструються як провайдери NestJS за токенами впровадження залежностей; контролери не звертаються до репозиторіїв напряму, а до бази даних і черги звертаються лише компоненти шару інфраструктури.\n\n## Consequences\n\nБільше інтерфейсів і класів відображення; логіку прецедентів тестують із підставними репозиторіями; заміна поштового сервісу чи способу доставки повідомлень не зачіпає класів керування. Шари видно на діаграмі компонентів як групи.\n\nРозглянуті альтернативи: прямий доступ сервісів до сутностей TypeORM (Active Record) – відхилено: логіка прив’язується до ORM і схеми БД, тести потребують БД; «товсті» контролери – відхилено через змішування HTTP-обробки й логіки прецедентів.\n",
+          "date" : "2026-12-09T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "3",
+          "status" : "Accepted",
+          "title" : "Шари з портами й адаптерами всередині API-сервера"
+        }, {
+          "content" : "# 4. Технологічний стек TypeScript: React, NestJS, TypeORM\n\nDate: 2026-12-09\n\n## Status\n\nAccepted\n\n## Context\n\nПотрібні інтерактивні форми для епізодичних зовнішніх користувачів (QR-08), REST API у форматі JSON (QR-06), реляційна СКБД MySQL 8 зі схемою ЛР № 4 і проєктні класи ЛР № 7 з інтерфейсами та впровадженням залежностей. Невелика команда має підтримувати клієнт, сервер і фоновий процес.\n\n## Decision\n\nОдна мова TypeScript для всіх застосунків: React для односторінкового веб-застосунку; Node.js 22 LTS і NestJS для API-сервера та обробника інтеграцій (модулі NestJS – модулі моноліту, провайдери й токени впровадження – порти й адаптери); TypeORM і драйвер mysql2 для репозиторіїв; BullMQ для черги завдань; Passport JWT і bcrypt для автентифікації (облікові записи – таблиця user_account ЛР № 4).\n\n## Consequences\n\nСпільні типи DTO між клієнтом і сервером; одна екосистема збирання й тестування. Обчислювальна частина ранжування (QR-01) виконується в одному потоці Node.js – для партій до 500 позицій це прийнятно, а за потреби її можна винести в робочий потік.\n\nРозглянуті альтернативи: Java 21 і Spring Boot – зрілий стек із тими самими можливостями, але дві мови для клієнта й сервера; Python і FastAPI – менше вбудованих засобів модульності й впровадження залежностей.\n",
+          "date" : "2026-12-09T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "4",
+          "status" : "Accepted",
+          "title" : "Технологічний стек TypeScript: React, NestJS, TypeORM"
+        }, {
+          "content" : "# 5. Розгортання на серверах дата-центру університету в Docker\n\nDate: 2026-12-09\n\n## Status\n\nAccepted\n\n## Context\n\nСистема обробляє персональні дані представників донорів і працівників університету та первинні документи (CON-03); обмін даними має шифруватися TLS 1.2 і вище (QR-05); місячна доступність у робочі години – не менше 99,5 % (QR-07); повтори запитів до зовнішніх систем не повинні втрачатися (QR-09).\n\n## Decision\n\nProduction розгортається в дата-центрі університету: сервер застосунків (Ubuntu Server 24.04 LTS, Docker Engine і Docker Compose) з контейнерами nginx, API-сервера, обробника інтеграцій і Redis; окремий сервер бази даних із MySQL 8.0 Community Server. Зворотний проксі nginx завершує TLS, роздає статичні файли веб-застосунку й передає запити /api. Контейнери мають політику перезапуску й перевірки стану; Redis працює з журналом AOF; база даних щоденно резервується.\n\n## Consequences\n\nПерсональні дані не залишають інфраструктури університету; доступність залежить від одного сервера застосунків, тому для QR-07 потрібні моніторинг і регламент відновлення; обслуговування планується поза робочими годинами.\n\nРозглянуті альтернативи: публічна хмара – відхилено через вимоги до персональних даних і відсутність бюджету; розгортання без контейнерів – відхилено через складніше відтворення середовища.\n",
+          "date" : "2026-12-09T00:00:00Z",
+          "format" : "Markdown",
+          "id" : "5",
+          "status" : "Accepted",
+          "title" : "Розгортання на серверах дата-центру університету в Docker"
+        } ],
+        "sections" : [ {
+          "content" : "## Огляд архітектури\n\nІнформаційна система залучення та використання обладнання підтримує повний цикл передавання списаного обладнання від компанії-донора до лабораторій університету: реєстрацію пропозицій і потреб, технічну перевірку, зіставлення й розподіл, оформлення акта в СЕД, доставку, облік і звітування донору (ЛР № 1–7).\n\nАрхітектура описана моделлю C4 у цьому робочому просторі:\n\n- рівень 1 – системний контекст: вісім ролей користувачів (ЛР № 6) і три зовнішні системи (СЕД із сервісом КЕП, служба доставки, поштовий сервіс);\n- рівень 2 – контейнери: веб-застосунок (React), API-сервер (NestJS, модульний моноліт), база даних equipment_transfer (MySQL 8, схема ЛР № 4), черга завдань (Redis, BullMQ), обробник інтеграцій (NestJS, фоновий процес);\n- рівень 3 – компоненти API-сервера, згруповані за шарами (представлення, застосунок і домен, інфраструктура);\n- рівень 4 – діаграма класів проєктного рівня ЛР № 7;\n- динамічна діаграма UC-08 і діаграма розгортання середовища Production.\n\nАрхітектурні рішення зафіксовано в записах ADR-0001…ADR-0005.\n",
+          "filename" : "01-overview.md",
+          "format" : "Markdown",
+          "order" : 1,
+          "title" : ""
+        } ]
+      },
+      "id" : "12",
+      "name" : "Система залучення та використання обладнання",
+      "properties" : {
+        "structurizr.dsl.identifier" : "ets"
+      },
+      "relationships" : [ {
+        "description" : "Передає акти на підписання КЕП, отримує статус підписання",
+        "destinationId" : "9",
+        "id" : "40",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "12",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Створює заявки на доставку, отримує статуси відправлень",
+        "destinationId" : "10",
+        "id" : "41",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "12",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Надсилає листи з рішеннями щодо пропозицій",
+        "destinationId" : "11",
+        "id" : "42",
+        "properties" : {
+          "structurizr.inspection.model.relationship.technology" : "ignore"
+        },
+        "sourceId" : "12",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "Інформаційна система залучення та використання обладнання",
+  "properties" : {
+    "structurizr.inspection.error" : "0",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "12",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "containerId" : "14",
+      "description" : "Діаграма компонентів контейнера API-сервер",
+      "dimensions" : {
+        "height" : 4029,
+        "width" : 4990
+      },
+      "elements" : [ {
+        "id" : "13",
+        "x" : 1629,
+        "y" : 193
+      }, {
+        "id" : "15",
+        "x" : 1629,
+        "y" : 673
+      }, {
+        "id" : "16",
+        "x" : 349,
+        "y" : 1173
+      }, {
+        "id" : "17",
+        "x" : 989,
+        "y" : 1173
+      }, {
+        "id" : "18",
+        "x" : 3229,
+        "y" : 1173
+      }, {
+        "id" : "19",
+        "x" : 349,
+        "y" : 1793
+      }, {
+        "id" : "20",
+        "x" : 989,
+        "y" : 1793
+      }, {
+        "id" : "21",
+        "x" : 1629,
+        "y" : 1793
+      }, {
+        "id" : "22",
+        "x" : 2269,
+        "y" : 1793
+      }, {
+        "id" : "23",
+        "x" : 2909,
+        "y" : 1793
+      }, {
+        "id" : "24",
+        "x" : 3549,
+        "y" : 1793
+      }, {
+        "id" : "25",
+        "x" : 4189,
+        "y" : 1793
+      }, {
+        "id" : "26",
+        "x" : 2269,
+        "y" : 2643
+      }, {
+        "id" : "27",
+        "x" : 989,
+        "y" : 2643
+      }, {
+        "id" : "28",
+        "x" : 3229,
+        "y" : 2643
+      }, {
+        "id" : "29",
+        "x" : 2269,
+        "y" : 3343
+      }, {
+        "id" : "30",
+        "x" : 3869,
+        "y" : 3343
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components",
+      "name" : "Component View: Система залучення та використання обладнання - API-сервер",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "60"
+      }, {
+        "id" : "61"
+      }, {
+        "id" : "62"
+      }, {
+        "id" : "63"
+      }, {
+        "id" : "64"
+      }, {
+        "id" : "65"
+      }, {
+        "id" : "66",
+        "position" : 60
+      }, {
+        "id" : "67",
+        "position" : 60
+      }, {
+        "id" : "68",
+        "position" : 60
+      }, {
+        "id" : "69",
+        "position" : 60
+      }, {
+        "id" : "70"
+      }, {
+        "id" : "71",
+        "position" : 25
+      }, {
+        "id" : "72",
+        "position" : 35
+      }, {
+        "id" : "73",
+        "position" : 45
+      }, {
+        "id" : "74",
+        "position" : 55
+      }, {
+        "id" : "75",
+        "position" : 45
+      }, {
+        "id" : "76",
+        "position" : 35
+      }, {
+        "id" : "77",
+        "position" : 25
+      }, {
+        "id" : "78"
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80",
+        "position" : 40
+      }, {
+        "id" : "81",
+        "position" : 78
+      }, {
+        "id" : "82"
+      } ]
+    } ],
+    "configuration" : {
+      "lastSavedView" : "Components",
+      "styles" : {
+        "elements" : [ {
+          "background" : "#85bbf0",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "color" : "#000000",
+          "tag" : "Deployment Node"
+        }, {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "color" : "#444444",
+          "tag" : "Group"
+        }, {
+          "background" : "#ffffff",
+          "color" : "#000000",
+          "stroke" : "#444444",
+          "strokeWidth" : 3,
+          "tag" : "Infrastructure Node"
+        }, {
+          "background" : "#08427b",
+          "height" : 400,
+          "shape" : "Person",
+          "tag" : "Person",
+          "width" : 400
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "База даних"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Браузер"
+        }, {
+          "background" : "#8b8b8b",
+          "tag" : "Зовнішня система"
+        }, {
+          "shape" : "Pipe",
+          "tag" : "Черга"
+        } ],
+        "relationships" : [ {
+          "style" : "Dashed",
+          "tag" : "Relationship",
+          "width" : 320
+        }, {
+          "style" : "Dotted",
+          "tag" : "Асинхронний",
+          "thickness" : 4
+        } ]
+      },
+      "terminology" : {
+        "component" : "Компонент",
+        "container" : "Контейнер",
+        "deploymentNode" : "Вузол розгортання",
+        "infrastructureNode" : "Інфраструктурний вузол",
+        "person" : "Особа",
+        "relationship" : "Зв'язок",
+        "softwareSystem" : "Програмна система"
+      }
+    },
+    "containerViews" : [ {
+      "description" : "Діаграма контейнерів",
+      "dimensions" : {
+        "height" : 2879,
+        "width" : 4250
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 3350,
+        "y" : 200
+      }, {
+        "id" : "2",
+        "x" : 2900,
+        "y" : 200
+      }, {
+        "id" : "3",
+        "x" : 2450,
+        "y" : 200
+      }, {
+        "id" : "4",
+        "x" : 2000,
+        "y" : 200
+      }, {
+        "id" : "5",
+        "x" : 1550,
+        "y" : 200
+      }, {
+        "id" : "6",
+        "x" : 1100,
+        "y" : 200
+      }, {
+        "id" : "7",
+        "x" : 650,
+        "y" : 200
+      }, {
+        "id" : "8",
+        "x" : 200,
+        "y" : 200
+      }, {
+        "id" : "9",
+        "x" : 3600,
+        "y" : 1200
+      }, {
+        "id" : "10",
+        "x" : 3600,
+        "y" : 1650
+      }, {
+        "id" : "11",
+        "x" : 3600,
+        "y" : 2100
+      }, {
+        "id" : "13",
+        "x" : 1750,
+        "y" : 1000
+      }, {
+        "id" : "14",
+        "x" : 850,
+        "y" : 1600
+      }, {
+        "id" : "29",
+        "x" : 1750,
+        "y" : 2250
+      }, {
+        "id" : "30",
+        "x" : 1750,
+        "y" : 1600
+      }, {
+        "id" : "31",
+        "x" : 2650,
+        "y" : 1600
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: Система залучення та використання обладнання",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "44",
+        "position" : 62
+      }, {
+        "id" : "45",
+        "position" : 30
+      }, {
+        "id" : "46",
+        "position" : 62
+      }, {
+        "id" : "47",
+        "position" : 30
+      }, {
+        "id" : "48",
+        "position" : 62
+      }, {
+        "id" : "49",
+        "position" : 30
+      }, {
+        "id" : "50",
+        "position" : 62
+      }, {
+        "id" : "51",
+        "position" : 30
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "57"
+      }, {
+        "id" : "58"
+      }, {
+        "id" : "59"
+      } ],
+      "softwareSystemId" : "12"
+    } ],
+    "deploymentViews" : [ {
+      "description" : "Діаграма розгортання, середовище Production",
+      "dimensions" : {
+        "height" : 2587,
+        "width" : 4450
+      },
+      "elements" : [ {
+        "id" : "83",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "84",
+        "x" : 250,
+        "y" : 842
+      }, {
+        "id" : "85",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "86",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "87",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "88",
+        "x" : 1050,
+        "y" : 842
+      }, {
+        "id" : "89",
+        "x" : 1900,
+        "y" : 842
+      }, {
+        "id" : "91",
+        "x" : 2800,
+        "y" : 292
+      }, {
+        "id" : "92",
+        "x" : 1900,
+        "y" : 292
+      }, {
+        "id" : "95",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "96",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "97",
+        "x" : 1900,
+        "y" : 1642
+      }, {
+        "id" : "100",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "101",
+        "x" : 3750,
+        "y" : 192
+      }, {
+        "id" : "103",
+        "x" : 3750,
+        "y" : 642
+      }, {
+        "id" : "105",
+        "x" : 3750,
+        "y" : 1092
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: Система залучення та використання обладнання - Production",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "102"
+      }, {
+        "id" : "104"
+      }, {
+        "id" : "106"
+      }, {
+        "id" : "107"
+      }, {
+        "id" : "108"
+      }, {
+        "id" : "93"
+      }, {
+        "id" : "94"
+      }, {
+        "id" : "98"
+      }, {
+        "id" : "99"
+      } ],
+      "softwareSystemId" : "12"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 150,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 200,
+        "vertices" : true
+      },
+      "description" : "Динамічна діаграма UC-08 «Опрацювати пропозицію партії»",
+      "elementId" : "12",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "29",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "30",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "31",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC08",
+      "name" : "Dynamic View: Система залучення та використання обладнання",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Відкриває перевірену партію",
+        "id" : "45",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Запитує дані опрацювання партії",
+        "id" : "52",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "Читає партію, результати перевірки й незадоволені потреби",
+        "id" : "53",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "Ухвалює рішення, перевіряє й затверджує розподіл",
+        "id" : "45",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Надсилає рішення й затверджений розподіл",
+        "id" : "52",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Зберігає рішення, розподіл, статуси одиниць і журнал аудиту",
+        "id" : "53",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Ставить завдання «надіслати рішення донору»",
+        "id" : "54",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "Отримує завдання",
+        "id" : "55",
+        "order" : "8",
+        "response" : false
+      }, {
+        "description" : "Надсилає лист із рішенням",
+        "id" : "59",
+        "order" : "9",
+        "response" : false
+      }, {
+        "description" : "Позначає донора повідомленим",
+        "id" : "56",
+        "order" : "10",
+        "response" : false
+      }, {
+        "description" : "Доставляє рішення щодо пропозиції",
+        "id" : "43",
+        "order" : "11",
+        "response" : false
+      } ]
+    } ],
+    "systemContextViews" : [ {
+      "description" : "Діаграма системного контексту",
+      "dimensions" : {
+        "height" : 2250,
+        "width" : 3375
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 2750,
+        "y" : 1000
+      }, {
+        "id" : "2",
+        "x" : 400,
+        "y" : 1000
+      }, {
+        "id" : "3",
+        "x" : 2700,
+        "y" : 200
+      }, {
+        "id" : "4",
+        "x" : 2200,
+        "y" : 200
+      }, {
+        "id" : "5",
+        "x" : 1700,
+        "y" : 200
+      }, {
+        "id" : "6",
+        "x" : 1200,
+        "y" : 200
+      }, {
+        "id" : "7",
+        "x" : 700,
+        "y" : 200
+      }, {
+        "id" : "8",
+        "x" : 200,
+        "y" : 200
+      }, {
+        "id" : "9",
+        "x" : 500,
+        "y" : 1750
+      }, {
+        "id" : "10",
+        "x" : 1425,
+        "y" : 1750
+      }, {
+        "id" : "11",
+        "x" : 2725,
+        "y" : 1750
+      }, {
+        "id" : "12",
+        "x" : 1425,
+        "y" : 1050
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: Система залучення та використання обладнання",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34",
+        "position" : 62
+      }, {
+        "id" : "35",
+        "position" : 30
+      }, {
+        "id" : "36",
+        "position" : 62
+      }, {
+        "id" : "37",
+        "position" : 30
+      }, {
+        "id" : "38",
+        "position" : 62
+      }, {
+        "id" : "39",
+        "position" : 30
+      }, {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      } ],
+      "softwareSystemId" : "12"
+    } ]
+  }
+}
